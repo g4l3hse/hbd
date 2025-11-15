@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Birthday Card + Spin Wheel</title>
+  <link rel="stylesheet" href="css/css.css" />
+  <link href="https://fonts.googleapis.com/css?family=Allan:700,400" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Exo+2" rel="stylesheet">
+</head>
+<body>
+
+<div class="envelope">
+  <div class="front">
+    <div class="mail">
+      <p>⋆. 𐙚˚࿔ HBD BBG 𝜗𝜚˚⋆</p>
+      <p style="font-size: 36px">click me</p>
+    </div>
+  </div>
+  <div class="back">
+    <div class="letter">
+      <h2 id="wheel-heading">⭑.ᐟ I wish you...</h2>
+      <div id="wheel">
+        <div id="inner-wheel">
+          <div class="sec"><img src="img/aska.png" class="wheel-img" alt="Prize 1"></div>
+          <div class="sec"><img src="img/giselle.jpg" class="wheel-img" alt="Prize 2"></div>
+          <div class="sec"><img src="img/karina.jpg" class="wheel-img" alt="Prize 3"></div>
+          <div class="sec"><img src="img/jikjik.jpg" class="wheel-img" alt="Prize 4"></div>
+          <div class="sec"><img src="img/ning.jpg" class="wheel-img" alt="Prize 5"></div>
+          <div class="sec"><img src="img/winter.jpg" class="wheel-img" alt="Prize 6"></div>
+        </div>
+
+        <div id="spin">
+          <div id="inner-spin"></div>
+        </div>
+
+        <div id="shine"></div>
+
+        <div id="prize-modal" class="modal">
+          <div class="modal-content">
+            <span class="close">×</span>
+            <p id="prize-text"></p>
+            <img id="prize-img" src="" alt="Prize">
+          </div>
+        </div>
+      </div>
+
+      <div id="txt"></div>
+    </div>
+    <div class="flip left-flip"></div>
+    <div class="flip right-flip"></div>
+    <div class="flip bottom-flip"></div>
+    <div class="flip top-flip"></div>
+  </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

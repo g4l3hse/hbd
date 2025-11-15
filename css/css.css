@@ -1,0 +1,570 @@
+/* Custom font example - place your font files in a 'fonts' folder */
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('../CitypopNeon\ Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* -------------------- GENERAL -------------------- */
+body, html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #B2C7DA;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("../img/jikjik.jpg"); /* Fixed path (no ../ if img/ is in root) */
+  background-repeat: space;
+  background-position: center center;
+  background-size: 100px;
+  position: relative;
+  perspective: 800px;
+  overflow: hidden;
+}
+
+/* -------------------- ENVELOPE -------------------- */
+.envelope {
+  z-index: 2;
+  position: absolute;
+  width: 90vh;
+  max-width: 550px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  top: 50%;
+  left: 50%;
+  margin-top: -183.33333px;
+  margin-left: -275px;
+  transform-style: preserve-3d;
+  transform-origin: right center;
+  transition: transform 1s ease;
+  color: #1F1F1F;
+}
+
+.envelope .front, .envelope .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #ff69b4;
+  border-radius: 5px;
+  box-shadow:  0 0 30px -5px #fbc0b9eb;
+}
+.envelope .front {
+  backface-visibility: hidden;
+  cursor: pointer;
+  display: table;
+  background-image: url('../img/background.png'); /* Fixed path (relative to root) */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.envelope .front:focus {
+  outline: none;
+}
+.envelope .front .stamp {
+  transform: translate3d(0, 0, 1px);
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  right: 10px;
+  top: 10px;
+  padding: 10px;
+  background: radial-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 4px, #f6f6df 4px, #f6f6df);
+  background-size: 20px 20px;
+  background-position: -10px -10px;
+}
+.envelope .front .stamp:after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #FFF;
+  border-radius: 2px;
+}
+.envelope .front .mail {
+  text-align: center;
+  display: table-cell;
+  vertical-align: middle;
+}
+.envelope .front .mail p {
+  font-weight: bold;
+  margin: 0;
+  color: rgb(0, 0, 0);
+  font-size: 50px;
+  font-family: 'MyCustomFont';
+}
+.envelope .back {
+  transform: rotateY(180deg) translate3d(0, 0, 1px);
+  background-color: #ffffff;
+}
+.envelope .back .flip {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.envelope .back .flip:before {
+  content: "";
+  position: absolute;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 100px #ffddda52;
+
+}
+.envelope .back .top-flip:before, .envelope .back .bottom-flip:before {
+  width: 388.90873px;
+  height: 388.90873px;
+}
+.envelope .back .top-flip {
+  z-index: 5;
+  transform-origin: top center;
+}
+.envelope .back .top-flip:before {
+  transform-origin: top left;
+  transform: rotate(-45deg);
+  border-bottom-left-radius: 50px;
+  border-top-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+.envelope .back .bottom-flip {
+  z-index: 4;
+}
+.envelope .back .bottom-flip:before {
+  transform-origin: left bottom;
+  transform: rotate(45deg) translate(-15px, -15px);
+  border-top-left-radius: 100px;
+  border-bottom-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.envelope .back .left-flip:before, .envelope .back .right-flip:before {
+  width: 269.27249px;
+  height: 269.27249px;
+  top: -5px;
+}
+.envelope .back .left-flip {
+  z-index: 3;
+}
+.envelope .back .left-flip:before {
+  transform-origin: top left;
+  transform: rotate(45deg);
+  border-top-left-radius: 20px;
+  border-bottom-right-radius: 30px;
+  border-top-right-radius: 5px;
+}
+.envelope .back .right-flip {
+  z-index: 2;
+}
+.envelope .back .right-flip:before {
+  right: 0;
+  transform-origin: top right;
+  transform: rotate(-45deg);
+  border-top-right-radius: 20px;
+  border-bottom-left-radius: 30px;
+  border-top-left-radius: 5px;
+}
+.envelope .back .letter {
+  z-index: 1;
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  width: calc(100% - 20px);
+  height: auto;
+  background-color: #ffffff;
+  border-radius: 5px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  box-shadow: 0px 1px 100px #fbc0b9eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.envelope.open {
+  animation: open 3s forwards;
+}
+.envelope.open .top-flip {
+  animation: flip-open 1s 1s forwards;
+}
+.envelope.open .letter {
+  animation: letter-out 1s 2s forwards;
+}
+.envelope.closing {
+  animation: close 3s forwards;
+}
+.envelope.closing .top-flip {
+  transform: rotateX(-180deg);
+  z-index: -1;
+  animation: flip-close 1s 1s forwards;
+}
+.envelope.closing .letter {
+  animation: letter-in 1s forwards;
+}
+
+/* -------------------- WHEEL -------------------- */
+#wheel{
+  width: min(250px, 80vw);
+  height: min(250px, 80vw);
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  border:8px solid #ffdada; /* Changed border color for example */
+  box-shadow:rgba(0,0,0,0.3) 0px 0px 15px, rgba(0,0,0,0.1) 0px 5px 0px; /* Tweaked shadow */
+  transform: rotate(0deg);
+}
+
+#wheel:before{
+  content:'';
+  position:absolute;
+  border:4px solid rgba(0,0,0,0.2); /* Changed inner border color */
+  width:242px;
+  height:242px;
+  border-radius:50%;
+  z-index:1000;
+}
+
+#inner-wheel{
+  width:100%;
+  height:100%;
+  transition: all 6s cubic-bezier(0,.99,.44,.99);
+}
+
+#wheel div.sec{
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 130px 75px 0;      /* <-- triangle size */
+  border-color: #19c transparent;
+  transform-origin: 75px 129px;   /* <-- origin matches border widths */
+  left:50px;                      /* <-- positions triangles inside wheel */
+  top:-4px;
+  opacity:1;
+}
+
+/* rotate each slice into place and color them - changed to new palette */
+#wheel div.sec:nth-child(1){
+  transform: rotate(60deg);
+  border-color: #a8dadc transparent; /* Pastel blue */
+}
+#wheel div.sec:nth-child(2){
+  transform: rotate(120deg);
+  border-color: #e63946 transparent; /* Reddish */
+}
+#wheel div.sec:nth-child(3){
+  transform: rotate(180deg);
+  border-color: #f1faee transparent; /* Light green */
+}
+#wheel div.sec:nth-child(4){
+  transform: rotate(240deg);
+  border-color: #1d3557 transparent; /* Dark blue */
+}
+#wheel div.sec:nth-child(5){
+  transform: rotate(300deg);
+  border-color: #ffafcc transparent; /* Pink */
+}
+#wheel div.sec:nth-child(6){
+  transform: rotate(360deg);
+  border-color: #a2d2ff transparent; /* Light blue */
+}
+
+/* Images inside slices */
+.wheel-img {
+  margin-top: -100px;
+  position: relative;
+  z-index: 10000000;
+  display: block;
+  text-align: center;
+  margin-left: -15px;
+  width: 36px; /* Adjust size as needed */
+  height: 36px;
+}
+
+/* spin button center */
+#spin{
+  width:68px;
+  height:68px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  margin:-34px 0 0 -34px;
+  border-radius:50%;
+  box-shadow:rgba(0,0,0,0.1) 0px 3px 0px;
+  z-index:1000;
+  background:#ffdada;
+  cursor:pointer;
+  font-family: 'Exo 2', sans-serif;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+
+#spin:after{
+  content:"SPIN";
+  text-align:center;
+  line-height:68px;
+  color:#CCC;
+  text-shadow: 0 2px 0 #fff, 0 -2px 0 rgba(0,0,0,0.3) ;
+  position: relative;
+  z-index: 100000;
+  width:68px;
+  height:68px;
+  display:block;
+}
+
+#spin:before{
+  content:"";
+  position:absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 28px 20px;
+  border-color: transparent transparent #ffdada transparent;
+  top:-12px;
+  left:14px;
+}
+
+#inner-spin{
+  width:54px;
+  height:54px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  margin:-27px 0 0 -27px;
+  border-radius:50%;
+  z-index:999;
+  box-shadow:rgba(255,255,255,1) 0px -2px 0px inset, rgba(255,255,255,1) 0px 2px 0px inset,  rgba(0,0,0,0.4) 0px 0px 5px ;
+  background: rgb(255,255,255);
+  background: -moz-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%, rgba(234,234,234,1) 100%);
+  background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%,rgba(255,255,255,1)), color-stop(100%,rgba(234,234,234,1)));
+  background: -webkit-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(234,234,234,1) 100%);
+  background: -o-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(234,234,234,1) 100%);
+  background: -ms-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(234,234,234,1) 100%);
+  background: radial-gradient(ellipse at center,  rgba(255,255,255,1) 0%,rgba(234,234,234,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#eaeaea',GradientType=1 );
+}
+
+#spin:active #inner-spin{
+  box-shadow:rgba(0,0,0,0.4) 0px 0px 5px inset;
+}
+
+#spin:active:after{
+  font-size:15px;
+}
+
+#shine{
+  width:250px;
+  height:250px;
+  position:absolute;
+  top:0;
+  left:0;
+  background: -moz-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%, rgba(255,255,255,0.99) 1%, rgba(255,255,255,0.91) 9%, rgba(255,255,255,0) 100%);
+  background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%,rgba(255,255,255,1)), color-stop(1%,rgba(255,255,255,0.99)), color-stop(9%,rgba(255,255,255,0.91)), color-stop(100%,rgba(255,255,255,0)));
+  background: -webkit-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(255,255,255,0.99) 1%,rgba(255,255,255,0.91) 9%,rgba(255,255,255,0) 100%);
+  background: -o-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(255,255,255,0.99) 1%,rgba(255,255,255,0.91) 9%,rgba(255,255,255,0) 100%);
+  background: -ms-radial-gradient(center, ellipse cover,  rgba(255,255,255,1) 0%,rgba(255,255,255,0.99) 1%,rgba(255,255,255,0.91) 9%,rgba(255,255,255,0) 100%);
+  background: radial-gradient(ellipse at center,  rgba(255,255,255,1) 0%,rgba(255,255,255,0.99) 1%,rgba(255,255,255,0.91) 9%,rgba(255,255,255,0) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#00ffffff',GradientType=1 );
+  opacity:0.1;
+}
+
+/*ANIMATION*/
+@-webkit-keyframes hh {
+  0%, 100%{
+    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+  }
+
+  50%{
+    transform: rotate(7deg);
+    -webkit-transform: rotate(7deg);
+  }
+}
+
+@keyframes hh {
+   0%, 100%{
+    transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+  }
+
+  50%{
+    transform: rotate(7deg);
+    -webkit-transform: rotate(7deg);
+  }
+}
+
+.spin {
+  -webkit-animation: hh 0.1s;
+  animation: hh 0.1s;
+}
+
+#txt {
+  margin-top: 10px;
+  font-size: 20px;
+  color: #333;
+  text-align: center;
+}
+
+/* -------------------- ENVELOPE ANIMATIONS -------------------- */
+@keyframes open {
+  0% {
+    transform: translate3d(0, 0, 0) rotateY(0);
+  }
+  33.333% {
+    transform: translate3d(-100%, 0, 0) rotateY(-180deg);
+  }
+  66.666% {
+    transform: translate3d(-100%, 0, 0) rotateY(-180deg);
+  }
+  100% {
+    transform: translate3d(-100%, 733.33333px, 0) rotateY(-180deg);
+  }
+}
+@keyframes flip-open {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+  50% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+  100% {
+    transform: rotateX(-180deg);
+    z-index: -1;
+  }
+}
+@keyframes letter-out {
+  0% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: 0 0px 30px -5px #fbc0b9eb;
+  }
+  100% {
+    transform: translate3d(0, -733.33333px, 0);
+    box-shadow: 0 0px 30px -5px #fbc0b9eb;
+  }
+}
+@keyframes close {
+  0% {
+    transform: translate3d(-100%, 733.33333px, 0) rotateY(-180deg);
+  }
+  33.333% {
+    transform: translate3d(-100%, 0, 0) rotateY(-180deg);
+  }
+  66.666% {
+    transform: translate3d(-100%, 0, 0) rotateY(-180deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+}
+@keyframes flip-close {
+  0% {
+    transform: rotateX(-180deg);
+    z-index: -1;
+  }
+  50% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+  100% {
+    transform: rotateX(0deg);
+    z-index: 5;
+  }
+}
+@keyframes letter-in {
+  0% {
+    transform: translate3d(0, -733.33333px, 0);
+    box-shadow: inset 0 0px 30px -5px #a87e50, 0 0 20px -5px;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    box-shadow: inset 0 0px 30px -5px #b08c5b, 0 0 10px -5px;
+  }
+}
+
+/* New heading style */
+#wheel-heading {
+  margin: 0 0 10px 0;
+  font-size: 36px;
+  color: #ff69b4;
+  text-align: center;
+  font-family: 'MyCustomFont', sans-serif; 
+}
+
+/* ---- MODAL POP-UP ---- */
+.modal {
+  display: none;               /* hidden by default */
+  position: fixed;
+  z-index: 9999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,.6);
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn .4s;
+}
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  animation: zoomIn .4s;
+}
+.modal-content h3 { margin:0 0 15px; color:#ff69b4; }
+#prize-img { width:80px; height:80px; margin:15px auto; display:block; }
+.close {
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color:#aaa;
+}
+.close:hover { color:#000; }
+
+/* animations */
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes zoomIn { from{transform:scale(.7)} to{transform:scale(1)} }
+
+@media (max-width: 600px) {
+  .envelope .front .mail p {
+    font-size: 30px; /* Smaller text */
+  }
+  #wheel-heading {
+    font-size: 24px;
+  }
+  .wheel-img {
+    width: 24px;
+    height: 24px;
+  }
+  .modal-content {
+    padding: 15px;
+    max-width: 90vw;
+  }
+  #prize-img {
+    width: 60px;
+    height: 60px;
+  }
+  body {
+    background-size: 50px; /* Smaller bg images on mobile */
+  }
+}
+@media (max-width: 400px) {
+  .envelope .front .mail p {
+    font-size: 24px;
+  }
+  #spin:after {
+    font-size: 14px;
+    line-height: 68px; /* Adjust if button shrinks */
+  }
+}
